@@ -1,0 +1,18 @@
+choice	default	alternative	place in the paper	switch	MADE UP
+NHE release	current CMS release (15 December 2026); 2019 column	the December 2022 release of the paper's time (not served by CMS)	p. 18 "2019 National Health Expenditure data"	(file in inputs)	no
+Hospital revenue	NHE "Total Hospital Expenditures"	printed 1,192 billion	Figure 5, p. 19	hospital_revenue_source	no
+Physician group revenue	NHE "Total Physician and Clinical Expenditures"	none tried	p. 18	nhe_lines	no
+Private payer revenue	NHE "Private Health Insurance" under total NHE (premiums)	the line under personal health care (benefits only)	p. 18	phi_line	no
+EBIT of hospitals	96 billion as printed	none	Figure 5, p. 19	printed_inputs.tsv	no
+EBIT of physician groups and private payers	revenue x 96/1,192 (the printed hospital ratio, borrowed)	any value; private data	p. 18 "McKinsey's proprietary value pool"	standins.ebit_rule	yes
+Hospital cost split	250 / 508 / 338 as printed	the rounded 20 / 80 percent of p. 21	Figure 5, p. 19	printed_inputs.tsv	no
+Physician group cost split	30 percent administrative as printed; labor share of medical = hospital share 508/846 (borrowed)	any labor share	p. 22	standins.physician_labor_share_of_medical	labor share yes
+Private payer cost split	15 percent administrative as printed	none	p. 22	printed_inputs.tsv	no
+Domains of each group	read from the paper's text at run time (nine, nine, six)	none	pp. 9, 13, 15	read_inputs.read_domains	no
+Domains left out	consumer (hospitals), marketing and sales (private payers), as printed; consumer also for physician groups	keep consumer for physician groups	footnotes 3 and 4, pp. 9 and 15	exclude_consumer_physicians	no
+Administrative or medical lean of each domain	read from the paper's text (five, five, three administrative)	none	pp. 11, 14, 16	read_inputs.read_domains	no
+Medical domains: which medical dollars	all medical dollars of the group, except quality and safety of hospitals on labor only	one category per domain	pp. 19 and 20	medical_alignment	no
+Gross savings rate of each domain	seeded draws, seed 5347, low end 1 to 8 percent, high end 1.5 to 2.5 times the low end	any; not printed	p. 19 "Based on our experience"	standins.seed, gross_low_range, high_over_low_range	yes
+Expense to run AI	25 percent of gross savings, every group	any; not printed	p. 19	standins.expense_share_of_gross	yes
+Scaling of public payers and other sites	ratio of the savings rate on the scaled costs	ratio of dollars	p. 20	scale_reading	no
+Low and high ends	sums of the low ends and of the high ends of every domain	not stated	not stated	ends_rule	no

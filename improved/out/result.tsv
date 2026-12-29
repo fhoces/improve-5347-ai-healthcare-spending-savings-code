@@ -1,0 +1,7 @@
+group	revenue_nhe	ebit	total_costs	net_low	net_high	pct_costs_low	pct_costs_high	mark
+private_payers	1179.2	95.0	1084.2	66.4	136.4	6.1	12.6	MADE-UP RATES: not an estimate
+hospitals	1189.3	96.0	1093.3	86.6	164.0	7.9	15.0	MADE-UP RATES: not an estimate
+physician_groups	781.7	63.0	718.8	83.4	168.3	11.6	23.4	MADE-UP RATES: not an estimate
+public_payers			487.9	22.4	46.0	4.6	9.4	MADE-UP RATES: not an estimate
+other_sites			826.6	48.0	96.8	5.8	11.7	MADE-UP RATES: not an estimate
+total			4210.7	306.9	611.5	8.1	16.1	MADE-UP RATES: not an estimate; percent of total NHE 2019

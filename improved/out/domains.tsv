@@ -1,0 +1,22 @@
+group	domain	lean	net_low	net_high	mark
+hospitals	continuity of care	admin	8.10	12.44	MADE-UP RATES
+hospitals	network and market insights	admin	7.33	14.08	MADE-UP RATES
+hospitals	clinical operations	medical	14.11	31.65	MADE-UP RATES
+hospitals	clinical analytics	medical	30.70	55.06	MADE-UP RATES
+hospitals	quality and safety	medical	14.02	25.46	MADE-UP RATES
+hospitals	value-based care	admin	2.67	4.43	MADE-UP RATES
+hospitals	reimbursement	admin	6.83	14.57	MADE-UP RATES
+hospitals	corporate functions	admin	2.88	6.27	MADE-UP RATES
+physician_groups	continuity of care	admin	4.20	6.76	MADE-UP RATES
+physician_groups	network and market insights	admin	7.89	18.92	MADE-UP RATES
+physician_groups	clinical operations	medical	24.94	48.04	MADE-UP RATES
+physician_groups	clinical analytics	medical	6.08	9.51	MADE-UP RATES
+physician_groups	quality and safety	medical	19.47	46.30	MADE-UP RATES
+physician_groups	value-based care	admin	9.12	16.27	MADE-UP RATES
+physician_groups	reimbursement	admin	9.06	18.32	MADE-UP RATES
+physician_groups	corporate functions	admin	2.67	4.19	MADE-UP RATES
+private_payers	healthcare management	medical	25.57	42.65	MADE-UP RATES
+private_payers	provider relationship management	medical	20.39	49.84	MADE-UP RATES
+private_payers	claims management	admin	7.59	15.87	MADE-UP RATES
+private_payers	member services	admin	8.56	18.96	MADE-UP RATES
+private_payers	corporate functions	admin	4.31	9.10	MADE-UP RATES

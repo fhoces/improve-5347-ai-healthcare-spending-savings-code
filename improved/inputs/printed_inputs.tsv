@@ -1,0 +1,13 @@
+name	value	unit	place in the paper	kind
+hospital_revenue_printed	1192	billion 2019 dollars	Figure 5, p. 19	input as printed (used only when hospital_revenue_source = printed)
+hospital_ebit	96	billion 2019 dollars	Figure 5, p. 19	input as printed
+hospital_admin	250	billion 2019 dollars	Figure 5, p. 19	input as printed
+hospital_med_labor	508	billion 2019 dollars	Figure 5, p. 19	input as printed
+hospital_med_nonlabor	338	billion 2019 dollars	Figure 5, p. 19	input as printed
+physician_admin_share	0.30	share of total costs	Section III.B, p. 22	input as printed ("about")
+payer_admin_share	0.15	share of total costs	Section III.C, p. 22	input as printed ("about")
+public_cost_ratio	0.45	ratio to private payers' costs	p. 20	input as printed ("about")
+public_savings_ratio	0.75	ratio to private payers' savings	p. 20	input as printed ("about three-quarters")
+other_cost_ratio	1.15	ratio to physician groups' costs	p. 20	input as printed ("about")
+other_savings_ratio	0.50	ratio to physician groups' savings	p. 20	input as printed ("about half")
+labor_only_domain	hospitals:quality and safety	domain on medical labor	p. 20	input as printed ("largely affects labor")

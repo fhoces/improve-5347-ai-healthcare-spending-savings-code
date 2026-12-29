@@ -1,0 +1,4 @@
+file	public address	date	sha256	size and release
+nhe2025.zip	https://www.cms.gov/files/zip/national-health-expenditures-type-service-source-funds-cy-1960-2025.zip	2026-12-29	552069fa315fdab84ba866b9169958cd1390e78773d3c2342839b7ced49af404	238,525 bytes (server header and on disk); CMS National Health Expenditure Accounts, release of 15 December 2026 (data 1960 to 2025), millions of current dollars; NHE2025.csv inside
+printed_inputs.tsv	typed from the paper (NBER Working Paper 30857, revised October 2023), pages in the file	2026-12-29	22235100516485e70b015154a5b7906015478c265b78582b4f1105fc385094bc	values as printed
+the paper (not kept)	https://www.nber.org/papers/w30857 (PDF of NBER Working Paper 30857, revised October 2023)	2026-12-29	5969edd266e8effb30070369b2dae9bee815e6057415401b06d5f623f8564668	sha256 of the PDF used; the code reads it with --paper

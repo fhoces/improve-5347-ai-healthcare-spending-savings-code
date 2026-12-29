@@ -1,0 +1,33 @@
+{
+  "_note": "Every open choice of the chain, with its place in the paper (NBER Working Paper 30857, revised October 2023). Values marked MADE UP are stand-ins: the authors did not print them.",
+  "nhe_year": "2019",
+  "nhe_lines": {
+    "hospitals": "Total Hospital Expenditures",
+    "physician_groups": "Total Physician and Clinical Expenditures",
+    "private_payers": "Private Health Insurance",
+    "national_total": "Total National Health Expenditures"
+  },
+  "phi_line": "under_total_nhe",
+  "_phi_line": "Private payer revenue: the Private Health Insurance line under Total National Health Expenditures (premiums). Alternative: under_personal_health_care. Paper p. 18 names only 'National Health Expenditure data'.",
+  "hospital_revenue_source": "nhe",
+  "_hospital_revenue_source": "nhe (current CMS release) or printed (1,192 billion, Figure 5, p. 19).",
+  "exclude_consumer_physicians": true,
+  "_exclude_consumer_physicians": "Footnote 3 (p. 9) leaves the consumer domain out for hospitals; physician groups have the same nine domains (p. 13).",
+  "scale_reading": "rate",
+  "_scale_reading": "rate: public payers' savings rate = 0.75 x private payers' net rate, applied to the scaled costs (p. 20). dollars: 0.75 x private payers' dollars.",
+  "ends_rule": "sum_of_ends",
+  "_ends_rule": "Low end = sum of every domain's low end; high end = sum of high ends. Not stated in the paper.",
+  "medical_alignment": "proportional",
+  "_medical_alignment": "Medical domains of hospitals and physician groups act on labor and nonlabor in proportion to their dollars, except those named in printed_inputs.tsv (quality and safety of hospitals: labor, p. 20).",
+  "standins": {
+    "_made_up": "MADE UP. Not the authors' values, which are not printed. Not tuned to any printed number.",
+    "seed": 5347,
+    "gross_low_range": [0.01, 0.08],
+    "high_over_low_range": [1.5, 2.5],
+    "expense_share_of_gross": 0.25,
+    "ebit_rule": "hospital_ratio",
+    "_ebit_rule": "MADE UP for physician groups and private payers: EBIT = revenue x (printed hospital EBIT / printed hospital revenue). Paper p. 18: EBIT from a private data set.",
+    "physician_labor_share_of_medical": "hospital_ratio",
+    "_physician_labor_share_of_medical": "MADE UP: the hospital share of labor in medical costs (Figure 5 dollars). The paper prints no split for physician groups."
+  }
+}

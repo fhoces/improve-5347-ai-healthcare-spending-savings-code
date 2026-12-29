@@ -1,0 +1,22 @@
+group	domain	gross_low	gross_high	mark
+hospitals	continuity of care	0.0433	0.0665	MADE UP
+hospitals	network and market insights	0.0392	0.0753	MADE UP
+hospitals	clinical operations	0.0223	0.05	MADE UP
+hospitals	clinical analytics	0.0485	0.087	MADE UP
+hospitals	quality and safety	0.0369	0.067	MADE UP
+hospitals	value-based care	0.0143	0.0237	MADE UP
+hospitals	reimbursement	0.0365	0.0779	MADE UP
+hospitals	corporate functions	0.0154	0.0335	MADE UP
+physician_groups	continuity of care	0.026	0.0418	MADE UP
+physician_groups	network and market insights	0.0488	0.117	MADE UP
+physician_groups	clinical operations	0.0661	0.1273	MADE UP
+physician_groups	clinical analytics	0.0161	0.0252	MADE UP
+physician_groups	quality and safety	0.0516	0.1227	MADE UP
+physician_groups	value-based care	0.0564	0.1006	MADE UP
+physician_groups	reimbursement	0.056	0.1133	MADE UP
+physician_groups	corporate functions	0.0165	0.0259	MADE UP
+private_payers	healthcare management	0.037	0.0617	MADE UP
+private_payers	provider relationship management	0.0295	0.0721	MADE UP
+private_payers	claims management	0.0622	0.1301	MADE UP
+private_payers	member services	0.0702	0.1554	MADE UP
+private_payers	corporate functions	0.0353	0.0746	MADE UP

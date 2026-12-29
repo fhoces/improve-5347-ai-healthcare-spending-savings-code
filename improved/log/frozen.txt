@@ -1,0 +1,90 @@
+Frozen note, study 5347, "The Potential Impact of Artificial Intelligence on Healthcare Spending" (Sahni, Stein, Zemmel, Cutler)
+Clock (output of `date`, pasted): Tue Dec 29 15:30:53 PST 2026
+
+VERSION
+Text used for the code: NBER Working Paper 30857, revised October 2023 (the census copy, 35 pages). The published version is the 2024 chapter in
+"The Economics of Artificial Intelligence: Health Care Challenges"; the project lead read it in the author's own copy on 24 December 2026; its
+method section has the same words and prints the same single rate (record of the browser sitting of 24 December 2026). Pages below are those of
+the working paper.
+
+ROUTE AND LEVEL
+Route 3: code of ours written from Section III, run on public NHE revenue and on stand-in values for everything the paper does not print. The
+domain savings rates, the gross-to-net expenses and the EBIT of three groups are not printed (rates "based on our experience", p. 19; EBIT from
+"McKinsey's proprietary value pool", p. 18). So the code can never run on the authors' values. Highest level: 4, mark "our code, never run on
+the authors' data". Made-up values never count toward a level. No match to 200 to 360 billion is sought or possible.
+
+MAIN NUMBER AND ITS PLACE
+Net annual savings from wider AI use, 200 to 360 billion dollars (2019 dollars), 5 to 10 percent of national health spending in 2019
+(abstract; Figure 6, p. 23; text p. 23 to 24). Group totals in Figure 6: private payers 80-110, hospitals 60-120, physician groups 20-60, public
+payers 30-40, other sites 10-30. These targets live only in test/ and are compared only in steps that run on printed values.
+
+MATCH RULE (for checks of steps that run on printed values)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or
+"no effect", it must round to the printed digits. Both conditions hold together.
+
+THE CHAIN (Section III, pp. 18 to 20), as coded
+1. Revenue of hospitals, physician groups and private payers, 2019, from NHE.
+2. Total costs = revenue - EBIT.
+3. Costs split: hospitals and physician groups into administrative, medical labor, medical nonlabor; private payers into administrative and medical.
+4. Domains of each group (Section II, pp. 9 to 16) aligned to cost categories; consumer (hospitals, physician groups) and marketing and sales
+   (private payers) are left out (footnotes 3 and 4).
+5. Gross savings rate per domain (low and high), less the group's expense to run AI, gives the net rate; net rate x dollars of the aligned
+   category = net savings of the domain; sum over domains = group total.
+6. Public payers: costs = 0.45 x private payers' costs; savings rate = 0.75 x private payers' net savings rate (p. 20).
+   Other sites of care: costs = 1.15 x physician groups' costs; savings rate = 0.50 x physician groups' net savings rate (p. 20).
+7. Total = sum of the five groups; share of national health spending = total / total NHE 2019.
+
+INPUTS
+- NHE, CMS, "National Health Expenditures by type of service and source of funds, CY 1960-2025", file nhe2025.zip (NHE2025.csv inside),
+  https://www.cms.gov/files/zip/national-health-expenditures-type-service-source-funds-cy-1960-2025.zip, 238,525 bytes (server header), release
+  of 15 December 2026, downloaded 29 December 2026, sha256 552069fa315fdab84ba866b9169958cd1390e78773d3c2342839b7ced49af404. Units: millions of
+  current dollars; 2019 column. The release of the paper's time (December 2022, data to 2021) is not served by CMS: the address of the 1960-2021
+  file now redirects to the current file. Older releases revise 2019 (comprehensive revision since). Diagnostic check below on hospital revenue.
+  Lines: "Total Hospital Expenditures" (hospitals), "Total Physician and Clinical Expenditures" (physician groups), "Private Health Insurance" under
+  "Total National Health Expenditures" (private payers: premiums equal benefits plus the net cost of insurance), "Total National Health
+  Expenditures" (denominator).
+- Paper's text file, read at run time: the domain list of each group and which domains lean to administrative costs (Section II sentences).
+- Inputs as printed (inputs/printed_inputs.tsv, with page): hospital EBIT 96; hospital cost split 250 / 508 / 338 (Figure 5, p. 19); physician
+  groups 30 percent administrative (p. 22); private payers 15 percent administrative (p. 22); quality and safety of hospitals on medical labor
+  (p. 20); the four scaling ratios (p. 20).
+- Stand-ins, MADE UP, each a named switch in code/settings.json: gross rates per domain (seeded draws, seed 5347, low in 1 to 8 percent, high =
+  low x a draw in 1.5 to 2.5; not tuned to any printed number); expense to run AI = 25 percent of gross savings for every group; EBIT of physician
+  groups and private payers = revenue x the printed hospital ratio 96/1192 (borrowed); physician groups' labor share of medical costs = the
+  hospital share 508/846 (borrowed).
+
+CHOICES THE PAPER LEAVES OPEN (frozen defaults)
+a. NHE release: the current one (only one served). Hospital revenue from NHE, not the printed 1,192 (switch hospital_revenue_source).
+b. Private payer revenue line: PHI under total NHE (switch phi_line), alternative PHI under personal health care.
+c. Scaling ratios read as ratios of the savings rate on the scaled costs, not of dollars (switch scale_reading = "rate"). Reason: the paper scales
+   costs to 45 and 115 percent first; read as dollars, that cost step would play no part in the savings.
+d. Ends: the low end is the sum of every domain's low end, the high end the sum of high ends (switch ends_rule = "sum_of_ends"); the paper does
+   not say how ends are made; its printed totals equal the sums of the printed group ends.
+e. Medical domains other than quality and safety act on medical labor and nonlabor in proportion to their dollars (switch medical_alignment).
+f. Expense to run AI taken as a share of gross savings per group (the paper models it per group, values not printed).
+
+TESTS THAT MUST FAIL (planted in a copy of the code, each must make the tests fail)
+P1 wrong scaling ratio for public payers (0.75 used for costs and 0.45 for savings).
+P2 gross used as net (expense not subtracted).
+P3 a cost category counted twice (administrative dollars added again to medical dollars).
+P4 low and high ends swapped.
+Tests: hand-computed toy chain in test/ (values not of the paper), invariants (low <= high, net < gross, splits add to total costs), and step
+checks on printed values (1,192 - 96 = 1,096; 250 + 508 + 338 = 1,096; 0.45 x 1,135 against 511; 1.15 x 711 against 817).
+
+WHAT I HAD ALREADY SEEN
+All printed numbers of Figures 5 and 6 and Section III; the triage's arithmetic (scaling under the rate and dollar readings; a step of Figure 5 that the second
+check withdrew, see below). The 2019 values of the current NHE release: hospitals 1,189,276; physician and clinical 781,708; PHI
+1,179,207; total 3,806,041 (millions). No output of our code had been run.
+
+DIAGNOSTICS PLANNED (reported as such, never a result): Figure 5 step from its printed rate and base; scaling of printed group totals under both
+readings; NHE hospital revenue against the printed 1,192.
+
+Added Tue Dec 29 15:31:31 PST 2026 (forgotten at freezing, before any run of our code):
+g. Physician groups: the paper says they use "the same nine domains as hospitals" (p. 12) and states the exclusion of the consumer domain only for
+   hospitals (footnote 3). The consumer domain is left out for physician groups too, for the same zero-sum reason (switch exclude_consumer_physicians).
+Correction Tue Dec 29 15:31:37 PST 2026: the sentence on the same nine domains is on p. 13, not p. 12. Domain lists: hospitals p. 9, private payers p. 15.
+Added Tue Dec 29 15:42:23 PST 2026 (second check, a new reviewer): the Figure 5 comparison named above (2-4 percent of 508 against the printed 15 to 25) does not
+hold under every reading: the paper says the domain largely affects labor, so its total may include savings on other costs. It is not
+reported. Three checks and three planted errors were added to test/; no number of the run moved.
+
+Note of the census project, 29 December 2026, for this public copy: one parenthetical of the section on what was seen was shortened
+to leave out a comparison of printed numbers that the second check withdrew; the working copy is unchanged. Nothing else differs.

@@ -1,0 +1,66 @@
+passed	toy total costs	ours 90.0000	target 90.0000
+passed	toy admin dollars	ours 18.0000	target 18.0000
+passed	toy labor dollars	ours 45.0000	target 45.0000
+passed	toy group net low	ours 3.1500	target 3.1500
+passed	toy group net high	ours 6.3000	target 6.3000
+passed	toy group gross low	ours 6.3000	target 6.3000
+passed	toy medical domain low (base 72)	ours 1.8000	target 1.8000
+passed	toy admin part high	ours 1.8000	target 1.8000
+passed	toy scaled costs	ours 100.0000	target 100.0000
+passed	toy scaled savings low	ours 3.0000	target 3.0000
+passed	toy scaled savings high	ours 6.0000	target 6.0000
+passed	toy scaled savings high, dollar reading	ours 12.0000	target 12.0000
+passed	toy total low	ours 4.0000	target 4.0000
+passed	toy total high	ours 7.0000	target 7.0000
+passed	low end below high end: hospitals	86.65 to 163.96
+passed	low end below high end: physician_groups	83.43 to 168.31
+passed	low end below high end: private_payers	66.42 to 136.41
+passed	low end below high end: public_payers	22.42 to 46.04
+passed	low end below high end: other_sites	47.97 to 96.78
+passed	net below gross: hospitals	86.65 < 115.53
+passed	cost categories add to total costs: hospitals	ours 1093.2760	target 1093.2760
+passed	domains add to group total: hospitals	ours 163.9637	target 163.9637
+passed	each domain counts its categories once: hospitals	ours 3441.4254	target 3441.4254
+passed	net below gross: physician_groups	83.43 < 111.24
+passed	cost categories add to total costs: physician_groups	ours 718.7517	target 718.7517
+passed	domains add to group total: physician_groups	ours 168.3065	target 168.3065
+passed	each domain counts its categories once: physician_groups	ours 2587.5059	target 2587.5059
+passed	net below gross: private_payers	66.42 < 88.56
+passed	cost categories add to total costs: private_payers	ours 1084.2373	target 1084.2373
+passed	domains add to group total: private_payers	ours 136.4065	target 136.4065
+passed	each domain counts its categories once: private_payers	ours 2331.1102	target 2331.1102
+passed	public payers' costs = printed ratio x private payers' costs	ours 487.9068	target 487.9068
+passed	public payers' rate = printed ratio x private payers' rate	ours 0.0944	target 0.0944
+passed	other sites' costs = printed ratio x physician groups' costs	ours 826.5644	target 826.5644
+passed	other sites' rate = printed ratio x physician groups' rate	ours 0.1171	target 0.1171
+passed	total = sum of the five groups (low)	ours 306.8878	target 306.8878
+passed	domains read from the paper: 8 + 8 + 5 kept	{'hospitals': 8, 'physician_groups': 8, 'private_payers': 5}
+passed	public_payers' rate = printed ratio x private_payers' rate (low end)	ours 0.0459	target 0.0459
+passed	other_sites' rate = printed ratio x physician_groups' rate (low end)	ours 0.0580	target 0.0580
+passed	NHE 2019 line read again apart from code/: hospitals	ours 1189.2760	target 1189.2760
+passed	NHE 2019 line read again apart from code/: physician_groups	ours 781.7080	target 781.7080
+passed	NHE 2019 line read again apart from code/: private_payers	ours 1179.2070	target 1179.2070
+passed	NHE 2019 line read again apart from code/: national_total	ours 3806.0410	target 3806.0410
+passed	run against the chain written apart from code/: hospitals, low	ours 86.6469	target 86.6469
+passed	run against the chain written apart from code/: hospitals, high	ours 163.9637	target 163.9637
+passed	run against the chain written apart from code/: physician_groups, low	ours 83.4309	target 83.4309
+passed	run against the chain written apart from code/: physician_groups, high	ours 168.3065	target 168.3065
+passed	run against the chain written apart from code/: private_payers, low	ours 66.4204	target 66.4204
+passed	run against the chain written apart from code/: private_payers, high	ours 136.4065	target 136.4065
+passed	run against the chain written apart from code/: public_payers, low	ours 22.4169	target 22.4169
+passed	run against the chain written apart from code/: public_payers, high	ours 46.0372	target 46.0372
+passed	run against the chain written apart from code/: other_sites, low	ours 47.9728	target 47.9728
+passed	run against the chain written apart from code/: other_sites, high	ours 96.7762	target 96.7762
+passed	hospital costs from printed revenue and EBIT	ours 1096.0000	target 1096.0000
+passed	hospital cost categories add up	ours 1096.0000	target 1096.0000
+passed	public payers' costs from printed private payers' costs	ours 510.7500	target 511.0000
+passed	public payers' costs round to printed digits	ours 511.0000	target 511.0000
+passed	other sites' costs from printed physician groups' costs	ours 817.6500	target 817.0000
+passed	hospital revenue, NHE current release against printed (input check)	ours 1189.2760	target 1192.0000
+
+DIAGNOSTICS (not checks)
+scaling of printed group totals, rate reading: public payers 27.0 to 37.1 (printed 30 to 40); other sites 11.5 to 34.5 (printed 10 to 30)
+scaling of printed group totals, dollars reading: public payers 60.0 to 82.5 (printed 30 to 40); other sites 10.0 to 30.0 (printed 10 to 30)
+NHE 2019, current release (billions): hospitals 1189.3, physician and clinical 781.7, private health insurance 1179.2, total 3806.0
+
+59 of 59 checks passed
