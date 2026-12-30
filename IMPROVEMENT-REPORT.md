@@ -5,8 +5,8 @@
 | Study | The Potential Impact of Artificial Intelligence on Healthcare Spending |
 | Authors | Nikhil Sahni, George Stein, Rodney Zemmel and David M. Cutler, 2023 (book chapter 2024) |
 | Version used | NBER Working Paper 30857, revised October 2023, https://doi.org/10.3386/w30857. The census scored the 2024 chapter in "The Economics of Artificial Intelligence: Health Care Challenges" (University of Chicago Press), read in the author's own copy; its method section has the same words and the same single printed rate. |
-| Census score before | 3 of 7: method described in detail: the savings are added up in stated steps, and the savings rate of each part of the industry rests on the authors' experience; no code or data published |
-| Census score after | 4 of 7: the chain of the paper written as code, run on public revenue data and on made-up rates; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail: the savings are added up in stated steps, and the savings rate of each part of the industry rests on the authors' experience; no code or data published |
+| Census score after | 3 of 6: the chain of the paper written as code, run on public revenue data and on made-up rates; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.01 dollars at API list prices: 2.94 for the searches, the code and its checks and 3.07 for the second check and this repository |
